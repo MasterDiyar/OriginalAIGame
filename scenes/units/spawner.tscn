@@ -1,3 +1,6 @@
 [gd_scene format=3 uid="uid://ddo7qx1gsjgwh"]
 
+[ext_resource type="Script" uid="uid://d0q7qqlm1rohi" path="res://scripts/units/Spawner.cs" id="1_yewk5"]
+
 [node name="spawner" type="Node2D" unique_id=1785037754]
+script = ExtResource("1_yewk5")

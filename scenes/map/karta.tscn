@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://co137x05x5wci" path="res://assets/floor/floor.png" id="1_matqd"]
 [ext_resource type="Texture2D" uid="uid://c4tr1dxwdxs5o" path="res://assets/floor/stol.png" id="2_bry6w"]
+[ext_resource type="PackedScene" uid="uid://ce0yk0jiu7num" path="res://scenes/player/player.tscn" id="3_bry6w"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xvn68"]
 texture = ExtResource("1_matqd")
@@ -36,3 +37,7 @@ show_behind_parent = true
 position = Vector2(0, 1)
 rotation = 3.1415927
 texture = ExtResource("2_bry6w")
+
+[node name="Player" parent="." unique_id=1464430808 instance=ExtResource("3_bry6w")]
+position = Vector2(302.38995, 268.11118)
+scale = Vector2(0.5, 0.5)
