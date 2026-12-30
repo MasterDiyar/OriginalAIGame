@@ -28,6 +28,11 @@ public partial class Player : Unit, IHasInventory
         if (rightLeg != null)
             _rightLegBasePos = rightLeg.Position;
 
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.PlayerInventory = Inventory;
+            GameManager.Instance.UiManager?.BindInventory(Inventory);
+        }
     }
 
     public override void _PhysicsProcess(double delta)

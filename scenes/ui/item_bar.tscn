@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://c1g2dwpge82t4"]
+
+[ext_resource type="Script" uid="uid://b6sr7goxsc72c" path="res://scripts/ui/ItemBar.cs" id="1_074qp"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_sdmle"]
+font_size = 32
+
+[node name="ItemBar" type="Button" unique_id=454223925 node_paths=PackedStringArray("counter")]
+offset_right = 90.0
+offset_bottom = 90.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_074qp")
+counter = NodePath("Label")
+
+[node name="Label" type="Label" parent="." unique_id=2141298143]
+layout_mode = 0
+offset_top = 52.0
+offset_right = 90.0
+offset_bottom = 97.0
+text = "0"
+label_settings = SubResource("LabelSettings_sdmle")
+horizontal_alignment = 2
+vertical_alignment = 2

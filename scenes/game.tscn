@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b28onnffl0l3y"]
+
+[ext_resource type="PackedScene" uid="uid://bylrmhhwssslm" path="res://scenes/map/karta.tscn" id="1_yqjtg"]
+[ext_resource type="Script" uid="uid://b3yfd4xf0fcm0" path="res://scripts/ui/UiManager.cs" id="2_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://1mbgcv2wwj3n" path="res://scenes/ui/hotbar.tscn" id="3_lnu2h"]
+
+[node name="Game" type="Node2D" unique_id=1490120073]
+
+[node name="Pausable" type="Node2D" parent="." unique_id=1986065645]
+
+[node name="Karta" parent="Pausable" unique_id=1751790900 instance=ExtResource("1_yqjtg")]
+
+[node name="UI_Manager" type="CanvasLayer" parent="." unique_id=2078198913]
+script = ExtResource("2_lnu2h")
+
+[node name="Hotbar" parent="UI_Manager" unique_id=1203278233 node_paths=PackedStringArray("ItemBars") instance=ExtResource("3_lnu2h")]
+ItemBars = []

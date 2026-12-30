@@ -1,10 +1,14 @@
 using Godot;
-using System;
+using ItsAllAI.scripts.player;
 
 public partial class GameManager : Node
 {
 	public Node2D SpawnNode;
+	public UiManager UiManager;
+	public Inventory PlayerInventory;
+	
 	public static GameManager Instance;
+	
 	public override void _Ready()
 	{
 		if (Instance != null)

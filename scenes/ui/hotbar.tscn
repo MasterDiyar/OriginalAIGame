@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://1mbgcv2wwj3n"]
+
+[ext_resource type="Script" uid="uid://cf6hsiw8gd2tq" path="res://scripts/ui/HotBarUI.cs" id="1_m1s8h"]
+[ext_resource type="PackedScene" uid="uid://c1g2dwpge82t4" path="res://scenes/ui/item_bar.tscn" id="1_yjdhc"]
+
+[node name="Hotbar" type="Control" unique_id=1203278233]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_m1s8h")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=134188816]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -405.0
+offset_top = -90.0
+offset_right = 405.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ItemBar" parent="HBoxContainer" unique_id=454223925 instance=ExtResource("1_yjdhc")]
+layout_mode = 2
+
+[node name="ItemBar2" parent="HBoxContainer" unique_id=1408322388 instance=ExtResource("1_yjdhc")]
+layout_mode = 2
+
+[node name="ItemBar3" parent="HBoxContainer" unique_id=17699248 instance=ExtResource("1_yjdhc")]
+layout_mode = 2
+
+[node name="ItemBar4" parent="HBoxContainer" unique_id=1547927116 instance=ExtResource("1_yjdhc")]
+layout_mode = 2
+
+[node name="ItemBar5" parent="HBoxContainer" unique_id=1451702290 instance=ExtResource("1_yjdhc")]
+layout_mode = 2
+
+[node name="ItemBar6" parent="HBoxContainer" unique_id=1396527902 instance=ExtResource("1_yjdhc")]
+layout_mode = 2
+
+[node name="ItemBar7" parent="HBoxContainer" unique_id=1156501462 instance=ExtResource("1_yjdhc")]
+layout_mode = 2
+
+[node name="ItemBar8" parent="HBoxContainer" unique_id=1830451713 instance=ExtResource("1_yjdhc")]
+layout_mode = 2
+
+[node name="ItemBar9" parent="HBoxContainer" unique_id=1730150420 instance=ExtResource("1_yjdhc")]
+layout_mode = 2

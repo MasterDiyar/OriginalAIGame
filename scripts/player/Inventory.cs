@@ -31,10 +31,8 @@ public class Inventory
         Item copy = item.Copy();
         bool changed = false;
 
-        if (copy.Resource.MaxStack > 1)
-        {
-            foreach (Item existing in Items)
-            {
+        if (copy.Resource.MaxStack > 1) {
+            foreach (Item existing in Items) {
                 if (existing.Resource != copy.Resource && (string.IsNullOrEmpty(copy.Resource.Id) || existing.Resource?.Id != copy.Resource.Id))
                     continue;
 

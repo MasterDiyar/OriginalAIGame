@@ -23,7 +23,7 @@ texture = ExtResource("1_matqd")
 [sub_resource type="TileSet" id="TileSet_grgi1"]
 sources/0 = SubResource("TileSetAtlasSource_xvn68")
 
-[node name="Node2D" type="Node2D" unique_id=1751790900]
+[node name="Karta" type="Node2D" unique_id=1751790900]
 texture_filter = 3
 script = ExtResource("1_23bxn")
 
