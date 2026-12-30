@@ -1,5 +1,6 @@
 ﻿using Godot;
 using ItsAllAI.scripts.units;
+using ItsAllAI.scripts.weapons;
 
 namespace ItsAllAI.scripts.player;
 
@@ -10,6 +11,7 @@ public partial class Player : Unit
     [Export] public float Friction = 800f;
     [Export] public float LegAmplitude = 15f;
     [Export] public float LegStepSpeed = 10f;
+    [Export] public Weapon Weapon;
 
     private Vector2 _leftLegBasePos;
     private Vector2 _rightLegBasePos;
@@ -38,6 +40,10 @@ public partial class Player : Unit
         if (isMovingInput)
             Rotation = moveVec.Angle();
 
+        if (Input.IsActionJustPressed("lm"))
+        {
+            Weapon.TryAttack(GetGlobalMousePosition(), this);
+        }
         MoveAndSlide();
         UpdateLegs(dt);
     }
@@ -47,8 +53,7 @@ public partial class Player : Unit
         float currentSpeed = Velocity.Length();
         float speedFactor = Speed > 0f ? Mathf.Clamp(currentSpeed / Speed, 0f, 1f) : 0f;
 
-        if (speedFactor > 0.01f)
-        {
+        if (speedFactor > 0.01f) {
             _walkTime += dt * LegStepSpeed;
             float offset = Mathf.Sin(_walkTime) * LegAmplitude * speedFactor;
 
@@ -56,9 +61,7 @@ public partial class Player : Unit
                 leftLeg.Position = new Vector2(_leftLegBasePos.X, _leftLegBasePos.Y + offset);
             if (rightLeg != null)
                 rightLeg.Position = new Vector2(_rightLegBasePos.X, _rightLegBasePos.Y - offset);
-        }
-        else
-        {
+        }else {
             _walkTime = 0f;
             float returnWeight = Mathf.Clamp(dt * LegStepSpeed, 0f, 1f);
 

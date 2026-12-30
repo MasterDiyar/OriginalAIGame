@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b3kb0jc474ypn"]
+
+[ext_resource type="Script" uid="uid://tjuw8bi5k16x" path="res://scripts/items/ThrownItem.cs" id="1_u84x1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_grgi1"]
+
+[node name="ThrownItem" type="Area2D" unique_id=345746911 node_paths=PackedStringArray("Sprite")]
+script = ExtResource("1_u84x1")
+Sprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=676708204]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1111930262]
+shape = SubResource("CircleShape2D_grgi1")

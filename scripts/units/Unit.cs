@@ -28,6 +28,11 @@ public partial class Unit : CharacterBody2D, IDamagable
             Hp = MaxHp;
     }
 
+    public override void _PhysicsProcess(double delta)
+    {
+        if (Velocity.Length() > 100) Velocity = Vector2.Zero;
+    }
+
     public virtual void TakeDamage(float damage)
     {
         Hp -= damage;

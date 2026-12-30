@@ -75,7 +75,7 @@ public partial class Animals : Unit
         base.OnDie();
     }
 
-    protected virtual void SpawnDropItem()
+    protected virtual void SpawnDropItem(Node2D spawnNode = null)
     {
         if (DropItem == null || ThrownItemPrefab == null)
             return;
@@ -88,12 +88,20 @@ public partial class Animals : Unit
             return;
         }
 
-        Node parent = GetTree().CurrentScene ?? GetParent() ?? this;
-        parent.AddChild(thrownItem);
-        thrownItem.GlobalPosition = GlobalPosition;
+        Node parent = spawnNode
+            ?? GameManager.Instance?.GetSpawnNode(GetParent() ?? this)
+            ?? GetTree().CurrentScene
+            ?? GetParent()
+            ?? this;
+
         thrownItem.Item = DropItem.Copy();
+        thrownItem.Position = parent is Node2D parent2D
+            ? parent2D.ToLocal(GlobalPosition)
+            : GlobalPosition;
 
         if (thrownItem.Sprite != null && DropItem.ItemTexture != null)
             thrownItem.Sprite.Texture = DropItem.ItemTexture;
+
+        parent.CallDeferred(Node.MethodName.AddChild, thrownItem);
     }
 }

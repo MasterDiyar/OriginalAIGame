@@ -2,17 +2,40 @@
 
 [ext_resource type="Texture2D" uid="uid://2pcblshju4b4" path="res://assets/floor/coldzera.png" id="1_r005k"]
 [ext_resource type="Script" uid="uid://dvpf0e1ssr2j1" path="res://scripts/units/ColdCow.cs" id="1_u1ws3"]
+[ext_resource type="Resource" uid="uid://cofwdycvu1haf" path="res://resources/items/ColdBeef.tres" id="2_ewh0a"]
+[ext_resource type="Shader" uid="uid://cuauli5fsk6bm" path="res://shaders/shadow.gdshader" id="2_juiu7"]
+[ext_resource type="PackedScene" uid="uid://b3kb0jc474ypn" path="res://scenes/items/thrown_item.tscn" id="3_otgcf"]
+[ext_resource type="Script" uid="uid://d2lebbncvddix" path="res://scripts/units/UnitResource.cs" id="4_6gk3c"]
+
+[sub_resource type="Resource" id="Resource_6gk3c"]
+script = ExtResource("4_6gk3c")
+MaxHp = 40.0
+MaxSpeed = 100.0
+MaxArmor = 1.0
+metadata/_custom_type_script = "uid://d2lebbncvddix"
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_grgi1"]
 height = 43.69679
 
-[node name="ColdCow" type="CharacterBody2D" unique_id=1427300616]
-script = ExtResource("1_u1ws3")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ewh0a"]
+shader = ExtResource("2_juiu7")
+shader_parameter/shadow_offset = Vector2(-4, 4)
+shader_parameter/shadow_color = Color(0, 0, 0, 0.35)
 
-[node name="Coldzera" type="Sprite2D" parent="." unique_id=594431874]
-texture_filter = 3
-texture = ExtResource("1_r005k")
+[node name="ColdCow" type="CharacterBody2D" unique_id=1427300616]
+slide_on_ceiling = false
+script = ExtResource("1_u1ws3")
+DropItem = ExtResource("2_ewh0a")
+ThrownItemPrefab = ExtResource("3_otgcf")
+Resource = SubResource("Resource_6gk3c")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=868699125]
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_grgi1")
+
+[node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=1401154046]
+material = SubResource("ShaderMaterial_ewh0a")
+
+[node name="Coldzera" type="Sprite2D" parent="CanvasGroup" unique_id=594431874]
+texture_filter = 3
+texture = ExtResource("1_r005k")

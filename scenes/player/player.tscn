@@ -6,6 +6,9 @@
 [ext_resource type="Script" uid="uid://d2lebbncvddix" path="res://scripts/units/UnitResource.cs" id="2_p47bc"]
 [ext_resource type="Texture2D" uid="uid://drg05v8316a6b" path="res://assets/floor/lopatka.png" id="3_gmlin"]
 [ext_resource type="Texture2D" uid="uid://deyodgulbrfxp" path="res://assets/floor/player_leg.png" id="5_75vfm"]
+[ext_resource type="Script" uid="uid://dxpr105tav282" path="res://scripts/weapons/Weapon.cs" id="7_5gtgg"]
+[ext_resource type="Script" uid="uid://dor5l3ys1hrdn" path="res://scripts/weapons/WeaponResource.cs" id="8_h17s1"]
+[ext_resource type="PackedScene" uid="uid://du0hltawne7o8" path="res://scenes/bullets/lopatka_swing.tscn" id="9_je7p5"]
 
 [sub_resource type="Resource" id="Resource_lvxji"]
 script = ExtResource("2_p47bc")
@@ -25,11 +28,19 @@ shader_parameter/shadow_color = Color(0, 0, 0, 0.35)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lvxji"]
 
-[node name="Player" type="CharacterBody2D" unique_id=1464430808 node_paths=PackedStringArray("leftLeg", "rightLeg")]
+[sub_resource type="Resource" id="Resource_sdmle"]
+script = ExtResource("8_h17s1")
+PositionOffset = Vector2(10, 0)
+BulletPrefab = ExtResource("9_je7p5")
+metadata/_custom_type_script = "uid://dor5l3ys1hrdn"
+
+[node name="Player" type="CharacterBody2D" unique_id=1464430808 node_paths=PackedStringArray("leftLeg", "rightLeg", "Weapon")]
 texture_filter = 3
+slide_on_ceiling = false
 script = ExtResource("1_8afob")
 leftLeg = NodePath("CanvasGroup/Player/PlayerLeg")
 rightLeg = NodePath("CanvasGroup/Player/PlayerLeg2")
+Weapon = NodePath("CanvasGroup/Lopatka")
 Resource = SubResource("Resource_lvxji")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=722275777]
@@ -62,5 +73,8 @@ rotation = 1.5707964
 texture = ExtResource("5_75vfm")
 
 [node name="Lopatka" type="Sprite2D" parent="CanvasGroup" unique_id=1839074306]
-position = Vector2(14.999999, -13)
+position = Vector2(15, -28)
 texture = ExtResource("3_gmlin")
+script = ExtResource("7_5gtgg")
+Resource = SubResource("Resource_sdmle")
+BulletPrefab = ExtResource("9_je7p5")

@@ -22,14 +22,18 @@ public partial class Spawner : Node2D
 		}
 	}
 
-	public void Spawn()
+	public void Spawn(Node2D spawnNode = null)
 	{
 		if (prefab == null) {
 			GD.PushWarning($"Spawner '{Name}': prefab is not assigned.");
 			return;
 		}
 
-		Node parent = GetTree().CurrentScene ?? GetParent() ?? this;
+		Node parent = spawnNode
+			?? GameManager.Instance?.GetSpawnNode(GetParent() ?? this)
+			?? GetTree().CurrentScene
+			?? GetParent()
+			?? this;
 
 		for (int i = 0; i < SpawnCount; i++) {
 			Node instance = prefab.Instantiate();
