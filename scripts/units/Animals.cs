@@ -8,7 +8,7 @@ public partial class Animals : Unit
     [Export] public float WanderInterval = 5f;
     [Export] public float WanderRadius = 150f;
     [Export] public float ArrivalDistance = 8f;
-    [Export] public Item DropItem;
+    [Export] public ItemResource DropItem;
     [Export] public PackedScene ThrownItemPrefab;
 
     protected float MoveTimer;
@@ -94,7 +94,8 @@ public partial class Animals : Unit
             ?? GetParent()
             ?? this;
 
-        thrownItem.Item = DropItem.Copy();
+        thrownItem.ItemResource = DropItem;
+        thrownItem.Item = new Item(DropItem);
         thrownItem.Position = parent is Node2D parent2D
             ? parent2D.ToLocal(GlobalPosition)
             : GlobalPosition;

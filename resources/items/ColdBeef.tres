@@ -1,9 +1,11 @@
-[gd_resource type="Resource" script_class="Item" format=3 uid="uid://cofwdycvu1haf"]
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://cofwdycvu1haf"]
 
 [ext_resource type="Texture2D" uid="uid://buncmlisbwyku" path="res://assets/floor/coldbeef.png" id="1_0ky8t"]
-[ext_resource type="Script" uid="uid://blcf6edepe512" path="res://scripts/items/Item.cs" id="1_uta4p"]
+[ext_resource type="Script" uid="uid://cyfpljqhofjva" path="res://scripts/items/ItemResource.cs" id="1_uta4p"]
 
 [resource]
 script = ExtResource("1_uta4p")
+Id = "cold beef"
 ItemTexture = ExtResource("1_0ky8t")
+MaxStack = 200
 metadata/_custom_type_script = "uid://blcf6edepe512"

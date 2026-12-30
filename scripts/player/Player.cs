@@ -4,7 +4,7 @@ using ItsAllAI.scripts.weapons;
 
 namespace ItsAllAI.scripts.player;
 
-public partial class Player : Unit
+public partial class Player : Unit, IHasInventory
 {
     [Export] public Sprite2D leftLeg, rightLeg;
     [Export] public float Acceleration = 600f;
@@ -16,6 +16,8 @@ public partial class Player : Unit
     private Vector2 _leftLegBasePos;
     private Vector2 _rightLegBasePos;
     private float _walkTime;
+    
+    public Inventory Inventory { get; set; } = new Inventory();
 
     public override void _Ready()
     {
@@ -25,6 +27,7 @@ public partial class Player : Unit
             _leftLegBasePos = leftLeg.Position;
         if (rightLeg != null)
             _rightLegBasePos = rightLeg.Position;
+
     }
 
     public override void _PhysicsProcess(double delta)
@@ -42,7 +45,7 @@ public partial class Player : Unit
 
         if (Input.IsActionJustPressed("lm"))
         {
-            Weapon.TryAttack(GetGlobalMousePosition(), this);
+            Weapon.TryAttack(GlobalPosition.DirectionTo(GetGlobalMousePosition()), this);
         }
         MoveAndSlide();
         UpdateLegs(dt);

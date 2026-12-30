@@ -23,7 +23,9 @@ shader_parameter/shadow_offset = Vector2(-4, 4)
 shader_parameter/shadow_color = Color(0, 0, 0, 0.35)
 
 [node name="ColdCow" type="CharacterBody2D" unique_id=1427300616]
+motion_mode = 1
 slide_on_ceiling = false
+platform_on_leave = 2
 script = ExtResource("1_u1ws3")
 DropItem = ExtResource("2_ewh0a")
 ThrownItemPrefab = ExtResource("3_otgcf")

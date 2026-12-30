@@ -36,7 +36,9 @@ metadata/_custom_type_script = "uid://dor5l3ys1hrdn"
 
 [node name="Player" type="CharacterBody2D" unique_id=1464430808 node_paths=PackedStringArray("leftLeg", "rightLeg", "Weapon")]
 texture_filter = 3
+motion_mode = 1
 slide_on_ceiling = false
+platform_on_leave = 2
 script = ExtResource("1_8afob")
 leftLeg = NodePath("CanvasGroup/Player/PlayerLeg")
 rightLeg = NodePath("CanvasGroup/Player/PlayerLeg2")

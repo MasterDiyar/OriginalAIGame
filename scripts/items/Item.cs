@@ -1,12 +1,16 @@
 ﻿using Godot;
 
-[GlobalClass]
-public partial class Item : Resource
+public class Item
 {
-    [Export] public Texture2D ItemTexture;
+    public ItemResource Resource { get; }
+    public int Count { get; set; }
+    public Texture2D ItemTexture => Resource?.ItemTexture;
 
-    public Item Copy() => new Item() {
-            ItemTexture = this.ItemTexture,
-        };
-    
+    public Item(ItemResource resource, int count = 1)
+    {
+        Resource = resource;
+        Count = count;
+    }
+
+    public virtual Item Copy() => new(Resource, Count);
 }
