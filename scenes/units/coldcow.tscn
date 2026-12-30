@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://ycsl64ge30pc"]
+
+[ext_resource type="Texture2D" uid="uid://2pcblshju4b4" path="res://assets/floor/coldzera.png" id="1_r005k"]
+[ext_resource type="Script" uid="uid://dvpf0e1ssr2j1" path="res://scripts/units/ColdCow.cs" id="1_u1ws3"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_grgi1"]
+height = 43.69679
+
+[node name="ColdCow" type="CharacterBody2D" unique_id=1427300616]
+script = ExtResource("1_u1ws3")
+
+[node name="Coldzera" type="Sprite2D" parent="." unique_id=594431874]
+texture_filter = 3
+texture = ExtResource("1_r005k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=868699125]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_grgi1")

@@ -16,8 +16,7 @@ public partial class Spawner : Node2D
 			return;
 
 		_timer += (float)delta;
-		if (_timer >= SpawnTime)
-		{
+		if (_timer >= SpawnTime) {
 			_timer = 0f;
 			Spawn();
 		}
@@ -25,19 +24,16 @@ public partial class Spawner : Node2D
 
 	public void Spawn()
 	{
-		if (prefab == null)
-		{
+		if (prefab == null) {
 			GD.PushWarning($"Spawner '{Name}': prefab is not assigned.");
 			return;
 		}
 
 		Node parent = GetTree().CurrentScene ?? GetParent() ?? this;
 
-		for (int i = 0; i < SpawnCount; i++)
-		{
+		for (int i = 0; i < SpawnCount; i++) {
 			Node instance = prefab.Instantiate();
-			if (instance is not Unit unit)
-			{
+			if (instance is not Unit unit) {
 				GD.PushError($"Spawner '{Name}': prefab root must inherit from Unit.");
 				instance.QueueFree();
 				return;
