@@ -1,6 +1,8 @@
-﻿using Godot;
+﻿using System.Collections.Generic;
+using Godot;
 using ItsAllAI.scripts.units;
 using ItsAllAI.scripts.weapons;
+using ItsAllAI.scripts.workstations;
 
 namespace ItsAllAI.scripts.player;
 
@@ -12,6 +14,8 @@ public partial class Player : Unit, IHasInventory
     [Export] public float LegAmplitude = 15f;
     [Export] public float LegStepSpeed = 10f;
     [Export] public Weapon Weapon;
+    [Export] public Area2D Searcher;
+    public List<IAcceptable> Workstations = []; 
 
     private Vector2 _leftLegBasePos;
     private Vector2 _rightLegBasePos;
@@ -28,8 +32,7 @@ public partial class Player : Unit, IHasInventory
         if (rightLeg != null)
             _rightLegBasePos = rightLeg.Position;
 
-        if (GameManager.Instance != null)
-        {
+        if (GameManager.Instance != null) {
             GameManager.Instance.PlayerInventory = Inventory;
             GameManager.Instance.UiManager?.BindInventory(Inventory);
         }
@@ -48,8 +51,7 @@ public partial class Player : Unit, IHasInventory
         if (isMovingInput)
             Rotation = moveVec.Angle();
 
-        if (Input.IsActionJustPressed("lm"))
-        {
+        if (Input.IsActionJustPressed("lm")) {
             Weapon.TryAttack(GlobalPosition.DirectionTo(GetGlobalMousePosition()), this);
         }
         MoveAndSlide();

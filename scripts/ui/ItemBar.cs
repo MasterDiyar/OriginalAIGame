@@ -2,7 +2,7 @@ using Godot;
 
 public partial class ItemBar : Button
 {
-	[Export] private Label counter;
+	[Export] private Label _counter;
 	public Item Item;
 
 	public override void _Ready()
@@ -15,6 +15,6 @@ public partial class ItemBar : Button
 	{
 		Item = item;
 		Icon = item?.ItemTexture;
-		counter.Text = item != null && item.Count > 1 ? item.Count.ToString() : string.Empty;
+		_counter.Text = item != null && item.Count > 1 ? item.Count.ToString() : string.Empty;
 	}
 }
