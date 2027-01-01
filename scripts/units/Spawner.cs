@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Godot;
 using ItsAllAI.scripts.units;
 
@@ -7,12 +8,14 @@ public partial class Spawner : Node2D
 	[Export] public float SpawnTime = 3f;
 	[Export] public int SpawnCount = 1;
 	[Export] public float Radius = 50f;
+	[Export] public int MaxSpawned = 10;
 
 	private float _timer;
+	private List<Unit> _spawned = [];
 
 	public override void _Process(double delta)
 	{
-		if (prefab == null || SpawnTime <= 0f || SpawnCount <= 0)
+		if (prefab == null || SpawnTime <= 0f || SpawnCount <= 0 || MaxSpawned <= 0)
 			return;
 
 		_timer += (float)delta;
@@ -29,13 +32,19 @@ public partial class Spawner : Node2D
 			return;
 		}
 
+		_spawned.RemoveAll(u => !IsInstanceValid(u) || u.IsQueuedForDeletion());
+
+		int toSpawn = Mathf.Min(SpawnCount, MaxSpawned - _spawned.Count);
+		if (toSpawn <= 0)
+			return;
+
 		Node parent = spawnNode
 			?? GameManager.Instance?.GetSpawnNode(GetParent() ?? this)
 			?? GetTree().CurrentScene
 			?? GetParent()
 			?? this;
 
-		for (int i = 0; i < SpawnCount; i++) {
+		for (int i = 0; i < toSpawn; i++) {
 			Node instance = prefab.Instantiate();
 			if (instance is not Unit unit) {
 				GD.PushError($"Spawner '{Name}': prefab root must inherit from Unit.");
@@ -45,6 +54,7 @@ public partial class Spawner : Node2D
 
 			parent.AddChild(unit);
 			unit.GlobalPosition = GlobalPosition + GetRandomPositionInRadius();
+			_spawned.Add(unit);
 		}
 	}
 

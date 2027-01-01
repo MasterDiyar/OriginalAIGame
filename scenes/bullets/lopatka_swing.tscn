@@ -3,27 +3,47 @@
 [ext_resource type="Texture2D" uid="uid://dm8u4h2ftsvf1" path="res://assets/floor/lopatka_swing.png" id="1_20pss"]
 [ext_resource type="Script" uid="uid://delml6teibfwg" path="res://scripts/weapons/Bullet.cs" id="1_gbtt0"]
 [ext_resource type="Script" uid="uid://xdmayumm6uh1" path="res://scripts/weapons/BulletResource.cs" id="2_7p75j"]
+[ext_resource type="Texture2D" uid="uid://c4mi1hfsoscch" path="res://assets/floor/lopatka_swing0.png" id="3_srqsr"]
+[ext_resource type="Texture2D" uid="uid://c2aersbc04j52" path="res://assets/floor/lopatka_swing2.png" id="5_mtwvy"]
 
 [sub_resource type="Resource" id="Resource_sdmle"]
 script = ExtResource("2_7p75j")
 BulletSpeed = 0.0
-Lifetime = 0.5
-Pierce = 0.1
+Lifetime = 0.33
+Pierce = 0.05
 metadata/_custom_type_script = "uid://xdmayumm6uh1"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_grgi1"]
 radius = 14.035668
 
-[node name="Bullet" type="Area2D" unique_id=1127824583]
+[sub_resource type="SpriteFrames" id="SpriteFrames_sdmle"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_srqsr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_20pss")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_mtwvy")
+}],
+"loop": 0,
+"name": &"launch",
+"speed": 8.98
+}]
+
+[node name="Bullet" type="Area2D" unique_id=1127824583 node_paths=PackedStringArray("Sprite")]
 texture_filter = 3
 script = ExtResource("1_gbtt0")
 Resource = SubResource("Resource_sdmle")
+Sprite = NodePath("AnimatedSprite2D")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=859582456]
 shape = SubResource("CircleShape2D_grgi1")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1920372684]
-
-[node name="LopatkaSwing" type="Sprite2D" parent="." unique_id=1655666612]
-position = Vector2(-1, -2)
-texture = ExtResource("1_20pss")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=20881099]
+sprite_frames = SubResource("SpriteFrames_sdmle")
+animation = &"launch"
+frame = 1
+frame_progress = 0.6038801

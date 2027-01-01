@@ -6,6 +6,7 @@ namespace ItsAllAI.scripts.weapons;
 public partial class Bullet : Area2D
 {
     [Export] public BulletResource Resource;
+    [Export] public AnimatedSprite2D Sprite;
 
     public Vector2 Direction { get; private set; } = Vector2.Right;
     public float Damage { get; private set; }
@@ -26,6 +27,11 @@ public partial class Bullet : Area2D
 
         BodyEntered += OnBodyEntered;
         AreaEntered += OnAreaEntered;
+
+        if (Sprite != null)
+        {
+            Sprite.Play();
+        }
     }
 
     public override void _PhysicsProcess(double delta)

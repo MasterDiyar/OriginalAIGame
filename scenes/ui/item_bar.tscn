@@ -5,13 +5,13 @@
 [sub_resource type="LabelSettings" id="LabelSettings_sdmle"]
 font_size = 32
 
-[node name="ItemBar" type="Button" unique_id=454223925 node_paths=PackedStringArray("counter")]
+[node name="ItemBar" type="Button" unique_id=454223925 node_paths=PackedStringArray("_counter")]
 offset_right = 90.0
 offset_bottom = 90.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_074qp")
-counter = NodePath("Label")
+_counter = NodePath("Label")
 
 [node name="Label" type="Label" parent="." unique_id=2141298143]
 layout_mode = 0
